@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexander Lukovenko — Senior .NET / SQL Developer</title>
+<title>Alexander Lukovenko — Senior .NET / SQL Engineer</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -40,11 +40,30 @@
     color: var(--text);
     line-height: 1.6;
     /* Subtle diagonal gradient — not flashy, just not flat */
-    background-image:
-      radial-gradient(ellipse 80% 60% at 80% -10%, rgba(0,180,216,0.07) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 80% at -10% 80%, rgba(0,100,180,0.05) 0%, transparent 60%),
-      linear-gradient(160deg, #0a1520 0%, #0d1e2e 50%, #091622 100%);
+    background: linear-gradient(160deg, #07111b 0%, #0b2236 45%, #07151f 100%) fixed;
   }
+
+  /* ---- BACKGROUND: tech grid + glow orbs ---- */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(circle 520px at 85% 8%, rgba(0,180,216,0.22), transparent 70%),
+      radial-gradient(circle 620px at 8% 55%, rgba(60,90,255,0.16), transparent 70%),
+      radial-gradient(circle 480px at 92% 90%, rgba(0,220,190,0.12), transparent 70%);
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(0,180,216,0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,216,0.09) 1px, transparent 1px),
+      radial-gradient(rgba(0,200,240,0.35) 1.2px, transparent 1.6px);
+    background-size: 56px 56px, 56px 56px, 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 70% 20%, #000 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 70% at 70% 20%, #000 0%, rgba(0,0,0,0.35) 55%, transparent 100%);
+    animation: gridDrift 40s linear infinite;
+  }
+  @keyframes gridDrift { to { background-position: 56px 56px, 56px 56px, 56px 56px; } }
+  @media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
 
   /* ---- NAV ---- */
   nav {
@@ -202,7 +221,7 @@
   .section-line { flex: 1; height: 1px; background: var(--border); }
 
   /* ---- EXPERIENCE ---- */
-  #experience { background: var(--card2); }
+  #experience { background: rgba(10,24,38,0.62); }
   .timeline { position: relative; padding-left: 1.5rem; }
   .timeline::before {
     content: ''; position: absolute; left: 0; top: 4px; bottom: 4px;
@@ -262,7 +281,7 @@
   .skill-card-title svg { width: 13px; height: 13px; }
 
   /* ---- CERTIFICATIONS ---- */
-  #certifications { background: var(--card2); }
+  #certifications { background: rgba(10,24,38,0.62); }
   .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.2rem; }
   .cert-card {
     background: var(--card); border: 1px solid var(--border);
@@ -381,7 +400,7 @@
 <nav>
   <div class="nav-logo">
     <i data-lucide="code-2"></i>
-    <span>Senior .NET / SQL Developer</span>
+    <span>Senior .NET / SQL Engineer</span>
   </div>
   <div class="nav-links">
     <a href="#experience" class="hide-mobile" data-i18n="nav_exp">Experience</a>
@@ -407,7 +426,7 @@
       </div>
 
       <h1 class="hero-name">Alexander<br>Lukovenko</h1>
-      <div class="hero-title" data-i18n="hero_title">Senior .NET / SQL Developer</div>
+      <div class="hero-title" data-i18n="hero_title">Senior .NET / SQL Engineer</div>
       <p class="hero-bio" data-i18n="hero_bio">
         Backend developer with 15+ years of experience building enterprise systems, microservices, and data-heavy applications. Deep expertise in C#/.NET and MS SQL Server across outsource, outstaff, and product companies.
       </p>
@@ -426,8 +445,8 @@
         </div>
       </div>
       <div class="hero-actions">
-        <a href="mailto:lukovenkoas@gmail.com" class="btn-primary">
-          <i data-lucide="mail" style="width:15px;height:15px"></i>
+        <a href="https://t.me/+380962567723" target="_blank" class="btn-primary">
+          <span class="ico" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.91 3.79 20.3 20.84c-.25 1.21-.98 1.5-2 .94l-5.5-4.07-2.66 2.57c-.3.3-.55.56-1.1.56-.72 0-.6-.27-.84-.95L6.3 13.7.85 12c-1.18-.36-1.19-1.17.26-1.75l21.26-8.2c.97-.43 1.9.24 1.54 1.74z"/></svg></span>
           <span data-i18n="btn_contact">Contact me</span>
         </a>
         <a href="https://www.linkedin.com/in/lukovenkoas/" target="_blank" class="btn-secondary">
@@ -511,7 +530,7 @@
         <div class="timeline-company">Playtika · product</div>
         <div class="timeline-project" data-i18n="exp5_proj">Caesars Casino — mini-games client development</div>
         <div class="tags">
-          <span class="tag">C#</span><span class="tag">Unity</span><span class="tag">Haxe</span>
+          <span class="tag">C#</span><span class="tag">.NET</span><span class="tag">MonoSyne</span><span class="tag">Haxe</span>
           <span class="tag">Python</span><span class="tag">xUnit</span><span class="tag">Git</span><span class="tag">SVN</span>
         </div>
       </div>
@@ -721,7 +740,7 @@
 </section>
 
 <footer>
-  <span data-i18n="footer_text">Alexander Lukovenko · Senior .NET / SQL Developer · Dnipro, Ukraine</span>
+  <span data-i18n="footer_text">Alexander Lukovenko · Senior .NET / SQL Engineer · Dnipro, Ukraine</span>
 </footer>
 
 <!-- ========= CERT MODAL ========= -->
@@ -761,7 +780,7 @@ const i18n = {
   en: {
     nav_exp:'Experience', nav_skills:'Skills', nav_certs:'Certifications', nav_contact:'Contact',
     avail_open:'Open to opportunities', avail_closed: AVAILABLE_DATE ? `Available ${AVAILABLE_DATE}` : 'Not currently looking',
-    hero_title:'Senior .NET / SQL Developer',
+    hero_title:'Senior .NET / SQL Engineer',
     hero_bio:'Backend developer with 15+ years of experience building enterprise systems, microservices, and data-heavy applications. Deep expertise in C#/.NET and MS SQL Server across outsource, outstaff, and product companies.',
     stat_years:'years exp.', stat_companies:'companies', stat_level:'level',
     btn_contact:'Contact me',
@@ -790,12 +809,12 @@ const i18n = {
     cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'October 23, 2026 · ID: Q95JWBLK',
     cert4_name:'AI-Enablement Training', cert4_date:'October 20, 2026 · ID: UQKQ4Z3R',
     cert_download:'Download PDF', cert_close:'Close',
-    footer_text:'Alexander Lukovenko · Senior .NET / SQL Developer · Dnipro, Ukraine'
+    footer_text:'Alexander Lukovenko · Senior .NET / SQL Engineer · Dnipro, Ukraine'
   },
   uk: {
     nav_exp:'Досвід', nav_skills:'Навички', nav_certs:'Сертифікати', nav_contact:'Контакти',
     avail_open:'Відкритий до пропозицій', avail_closed: AVAILABLE_DATE ? `Доступний ${AVAILABLE_DATE}` : 'Наразі не в пошуку',
-    hero_title:'Senior .NET / SQL Розробник',
+    hero_title:'Senior .NET / SQL Інженер',
     hero_bio:'Backend-розробник з 15+ роками досвіду в побудові enterprise-систем, мікросервісів та додатків з інтенсивною роботою з даними. Глибока експертиза в C#/.NET та MS SQL Server.',
     stat_years:'роки досв.', stat_companies:'компанії', stat_level:'рівень',
     btn_contact:'Написати',
@@ -814,7 +833,7 @@ const i18n = {
     exp7_role:'Software Engineer', exp7_proj:'Розробка модулів ERP-системи',
     exp8_role:'Провідний розробник / Керівник IT-відділу',
     exp8_company:'Вугільна промисловість (ЦОФ "Комсомольська")',
-    exp8_proj:'Системи обліку HR, зарплати, складу, обладнання (з нуля)',
+    exp8_proj:'Системи обліку кадрів, зарплати, складу, обладнання (з нуля)',
     exp9_role:'Головний спеціаліст, Аналітичні системи',
     exp9_company:'Державна служба зайнятості України',
     exp9_proj:'Впровадження та підтримка інформаційно-аналітичної системи',
@@ -824,12 +843,12 @@ const i18n = {
     cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'23 жовтня 2026 · ID: Q95JWBLK',
     cert4_name:'AI-Enablement Training', cert4_date:'20 жовтня 2026 · ID: UQKQ4Z3R',
     cert_download:'Завантажити PDF', cert_close:'Закрити',
-    footer_text:'Олександр Луковенко · Senior .NET / SQL Розробник · Дніпро, Україна'
+    footer_text:'Олександр Луковенко · Senior .NET / SQL Інженер · Дніпро, Україна'
   },
   ru: {
     nav_exp:'Опыт', nav_skills:'Навыки', nav_certs:'Сертификаты', nav_contact:'Контакты',
     avail_open:'Открыт к предложениям', avail_closed: AVAILABLE_DATE ? `Доступен ${AVAILABLE_DATE}` : 'Сейчас не в поиске',
-    hero_title:'Senior .NET / SQL Разработчик',
+    hero_title:'Senior .NET / SQL Инженер',
     hero_bio:'Backend-разработчик с 15+ летним опытом создания enterprise-систем, микросервисов и приложений с интенсивной работой с данными. Глубокая экспертиза в C#/.NET и MS SQL Server.',
     stat_years:'лет опыта', stat_companies:'компании', stat_level:'уровень',
     btn_contact:'Написать',
@@ -848,7 +867,7 @@ const i18n = {
     exp7_role:'Software Engineer', exp7_proj:'Разработка модулей ERP-системы',
     exp8_role:'Ведущий разработчик / Руководитель IT-отдела',
     exp8_company:'Угольная промышленность (ЦОФ "Комсомольская")',
-    exp8_proj:'Системы учёта HR, зарплаты, склада, оборудования (с нуля)',
+    exp8_proj:'Системы учёта кадров, зарплаты, склада, оборудования (с нуля)',
     exp9_role:'Главный специалист, Аналитические системы',
     exp9_company:'Государственная служба занятости Украины',
     exp9_proj:'Внедрение и сопровождение информационно-аналитической системы',
@@ -858,7 +877,7 @@ const i18n = {
     cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'23 октября 2026 · ID: Q95JWBLK',
     cert4_name:'AI-Enablement Training', cert4_date:'20 октября 2026 · ID: UQKQ4Z3R',
     cert_download:'Скачать PDF', cert_close:'Закрыть',
-    footer_text:'Александр Луковенко · Senior .NET / SQL Разработчик · Днепр, Украина'
+    footer_text:'Александр Луковенко · Senior .NET / SQL Инженер · Днепр, Украина'
   }
 };
 
