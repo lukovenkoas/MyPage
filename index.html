@@ -425,7 +425,7 @@
         <span id="avail-text"></span>
       </div>
 
-      <h1 class="hero-name">Alexander<br>Lukovenko</h1>
+      <h1 class="hero-name"><span data-i18n="name_first">Alexander</span><br><span data-i18n="name_last">Lukovenko</span></h1>
       <div class="hero-title" data-i18n="hero_title">Senior .NET / SQL Engineer</div>
       <p class="hero-bio" data-i18n="hero_bio">
         Backend developer with 15+ years of experience building enterprise systems, microservices, and data-heavy applications. Deep expertise in C#/.NET and MS SQL Server across outsource, outstaff, and product companies.
@@ -437,7 +437,7 @@
         </div>
         <div class="stat">
           <div class="stat-num">10+</div>
-          <div class="stat-label" data-i18n="stat_companies">companies</div>
+          <div class="stat-label" data-i18n="stat_companies">projects</div>
         </div>
         <div class="stat">
           <div class="stat-num">Senior</div>
@@ -456,7 +456,7 @@
       </div>
     </div>
     <div class="hero-photo-wrap">
-      <img src="photo.jpg" alt="Alexander Lukovenko">
+      <img src="photo.jpg" alt="Alexander Lukovenko" id="heroPhoto">
     </div>
   </div>
 </section>
@@ -782,7 +782,7 @@ const i18n = {
     avail_open:'Open to opportunities', avail_closed: AVAILABLE_DATE ? `Available ${AVAILABLE_DATE}` : 'Not currently looking',
     hero_title:'Senior .NET / SQL Engineer',
     hero_bio:'Backend developer with 15+ years of experience building enterprise systems, microservices, and data-heavy applications. Deep expertise in C#/.NET and MS SQL Server across outsource, outstaff, and product companies.',
-    stat_years:'years exp.', stat_companies:'companies', stat_level:'level',
+    name_first:'Alexander', name_last:'Lukovenko', stat_years:'years exp.', stat_companies:'projects', stat_level:'level',
     btn_contact:'Contact me',
     section_exp_eyebrow:'career path', section_exp_title:'Experience',
     section_skills_eyebrow:'tech stack', section_skills_title:'Skills',
@@ -816,7 +816,7 @@ const i18n = {
     avail_open:'Відкритий до пропозицій', avail_closed: AVAILABLE_DATE ? `Доступний ${AVAILABLE_DATE}` : 'Наразі не в пошуку',
     hero_title:'Senior .NET / SQL Інженер',
     hero_bio:'Backend-розробник з 15+ роками досвіду в побудові enterprise-систем, мікросервісів та додатків з інтенсивною роботою з даними. Глибока експертиза в C#/.NET та MS SQL Server.',
-    stat_years:'роки досв.', stat_companies:'компанії', stat_level:'рівень',
+    name_first:'Олександр', name_last:'Луковенко', stat_years:'роки досв.', stat_companies:'проєкти', stat_level:'рівень',
     btn_contact:'Написати',
     section_exp_eyebrow:"кар'єрний шлях", section_exp_title:'Досвід роботи',
     section_skills_eyebrow:'технічний стек', section_skills_title:'Навички',
@@ -850,7 +850,7 @@ const i18n = {
     avail_open:'Открыт к предложениям', avail_closed: AVAILABLE_DATE ? `Доступен ${AVAILABLE_DATE}` : 'Сейчас не в поиске',
     hero_title:'Senior .NET / SQL Инженер',
     hero_bio:'Backend-разработчик с 15+ летним опытом создания enterprise-систем, микросервисов и приложений с интенсивной работой с данными. Глубокая экспертиза в C#/.NET и MS SQL Server.',
-    stat_years:'лет опыта', stat_companies:'компании', stat_level:'уровень',
+    name_first:'Александр', name_last:'Луковенко', stat_years:'лет опыта', stat_companies:'проекты', stat_level:'уровень',
     btn_contact:'Написать',
     section_exp_eyebrow:'карьерный путь', section_exp_title:'Опыт работы',
     section_skills_eyebrow:'технический стек', section_skills_title:'Навыки',
@@ -909,6 +909,9 @@ function setLang(lang) {
     const key = el.getAttribute('data-i18n');
     if (i18n[lang]?.[key]) el.textContent = i18n[lang][key];
   });
+  const t = i18n[lang];
+  document.title = `${t.name_first} ${t.name_last} — ${t.hero_title}`;
+  document.getElementById('heroPhoto').alt = `${t.name_first} ${t.name_last}`;
 }
 
 /* ---- MODAL ---- */
