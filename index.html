@@ -305,6 +305,15 @@
   .cert-action svg { width: 13px; height: 13px; transition: transform 0.2s; }
   .cert-card:hover .cert-action svg { transform: translateX(3px); }
 
+  /* ---- EDUCATION ---- */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .edu-card { padding: 0; overflow: hidden; gap: 0; }
+  .edu-thumb { background: rgba(255,255,255,0.03); padding: 1rem 1rem 0.2rem; }
+  .edu-thumb img { width: 100%; display: block; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45)); }
+  .edu-body { padding: 1rem 1.4rem 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+  .extras { max-width: 900px; margin: 0 auto 1.2rem; padding: 0 1.5rem; font-size: 0.76rem; color: var(--text2); opacity: 0.75; line-height: 1.7; text-align: center; }
+  .extras b { font-weight: 600; color: var(--text); opacity: 0.8; }
+
   /* ---- MODAL ---- */
   .modal-overlay {
     display: none; position: fixed; inset: 0; z-index: 500;
@@ -406,6 +415,7 @@
     <a href="#experience" class="hide-mobile" data-i18n="nav_exp">Experience</a>
     <a href="#skills" class="hide-mobile" data-i18n="nav_skills">Skills</a>
     <a href="#certifications" class="hide-mobile" data-i18n="nav_certs">Certifications</a>
+    <a href="#education" class="hide-mobile" data-i18n="nav_edu">Education</a>
     <a href="#contact" class="hide-mobile" data-i18n="nav_contact">Contact</a>
     <div class="lang-switcher">
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
@@ -719,6 +729,39 @@
   </div>
 </section>
 
+<!-- ========= EDUCATION ========= -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow" data-i18n="section_edu_eyebrow">academic background</div>
+      <div class="section-title-row">
+        <h2 class="section-title" data-i18n="section_edu_title">Education</h2>
+        <div class="section-line"></div>
+      </div>
+    </div>
+    <div class="edu-grid">
+      <div class="cert-card edu-card fade-in" onclick="openCertModal('dip_spec')">
+        <div class="edu-thumb"><img src="diploma_specialist_thumb.webp" alt="" loading="lazy"></div>
+        <div class="edu-body">
+          <div class="cert-issuer"><i data-lucide="graduation-cap"></i> <span data-i18n="edu_school">Donetsk National Technical University</span></div>
+          <div class="cert-name" data-i18n="edu1_name">Specialist — Information Control Systems and Technologies</div>
+          <div class="cert-date" data-i18n="edu1_date">2000 — 2006 · Diploma of June 30, 2006</div>
+          <div class="cert-action"><i data-lucide="zoom-in"></i><span data-i18n="edu_action">View diploma</span><i data-lucide="arrow-right"></i></div>
+        </div>
+      </div>
+      <div class="cert-card edu-card fade-in" onclick="openCertModal('dip_bach')">
+        <div class="edu-thumb"><img src="diploma_bachelor_thumb.webp" alt="" loading="lazy"></div>
+        <div class="edu-body">
+          <div class="cert-issuer"><i data-lucide="graduation-cap"></i> <span data-i18n="edu_school">Donetsk National Technical University</span></div>
+          <div class="cert-name" data-i18n="edu2_name">Bachelor — Computer Science</div>
+          <div class="cert-date" data-i18n="edu2_date">Diploma of August 15, 2005</div>
+          <div class="cert-action"><i data-lucide="zoom-in"></i><span data-i18n="edu_action">View diploma</span><i data-lucide="arrow-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ========= CONTACT ========= -->
 <section id="contact">
   <div class="section-inner">
@@ -755,6 +798,11 @@
   </div>
 </section>
 
+<div class="extras">
+  <div><b data-i18n="extras_lang_t">Languages:</b> <span data-i18n="extras_lang">English — Upper-Intermediate · Ukrainian — native · Russian — native</span></div>
+  <div><b data-i18n="extras_hobby_t">Interests:</b> <span data-i18n="extras_hobby">technological innovations, popular science, PC games</span></div>
+</div>
+
 <footer>
   <span data-i18n="footer_text">Alexander Lukovenko · Senior .NET / SQL Engineer · Dnipro, Ukraine</span>
 </footer>
@@ -772,7 +820,7 @@
     <div class="modal-footer">
       <a href="cert_csharp.pdf" target="_blank" class="btn-secondary" id="certPdf" style="font-size:0.82rem">
         <i data-lucide="download" style="width:14px;height:14px"></i>
-        <span data-i18n="cert_download">Download PDF</span>
+        <span data-i18n="cert_download">Download</span>
       </a>
       <button class="btn-primary" onclick="closeCertModal()" style="font-size:0.82rem">
         <i data-lucide="x" style="width:14px;height:14px"></i>
@@ -794,7 +842,13 @@ const AVAILABLE_DATE = '';   // e.g. 'from July 2026' — shown when AVAILABLE=f
    ============================================================ */
 const i18n = {
   en: {
-    nav_exp:'Experience', nav_skills:'Skills', nav_certs:'Certifications', nav_contact:'Contact',
+    nav_exp:'Experience', nav_skills:'Skills', nav_certs:'Certifications', nav_edu:'Education', section_edu_eyebrow:'academic background', section_edu_title:'Education',
+    edu_school:'Donetsk National Technical University', edu_action:'View diploma',
+    edu1_name:'Specialist — Information Control Systems and Technologies', edu1_date:'2000 — 2006 · Diploma of June 30, 2006',
+    edu2_name:'Bachelor — Computer Science', edu2_date:'Diploma of August 15, 2005',
+    extras_lang_t:'Languages:', extras_lang:'English — Upper-Intermediate · Ukrainian — native · Russian — native',
+    extras_hobby_t:'Interests:', extras_hobby:'technological innovations, popular science, PC games',
+    nav_contact:'Contact',
     avail_open:'Open to opportunities', avail_closed: AVAILABLE_DATE ? `Available ${AVAILABLE_DATE}` : 'Not currently looking',
     hero_title:'Senior .NET / SQL Engineer',
     hero_bio:'Backend developer with 15+ years of experience building enterprise systems, microservices, and data-heavy applications. Deep expertise in C#/.NET and MS SQL Server across outsource, outstaff, and product companies.',
@@ -825,11 +879,17 @@ const i18n = {
     cert2_date:'Verified digital badge', cert2_action:'View on Credly',
     cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'October 23, 2026 · ID: Q95JWBLK',
     cert4_name:'AI-Enablement Training', cert4_date:'October 20, 2026 · ID: UQKQ4Z3R',
-    cert_download:'Download PDF', cert_close:'Close',
+    cert_download:'Download', cert_close:'Close',
     footer_text:'Alexander Lukovenko · Senior .NET / SQL Engineer · Dnipro, Ukraine'
   },
   uk: {
-    nav_exp:'Досвід', nav_skills:'Навички', nav_certs:'Сертифікати', nav_contact:'Контакти',
+    nav_exp:'Досвід', nav_skills:'Навички', nav_certs:'Сертифікати', nav_edu:'Освіта', section_edu_eyebrow:'академічна освіта', section_edu_title:'Освіта',
+    edu_school:'Донецький національний технічний університет', edu_action:'Переглянути диплом',
+    edu1_name:'Спеціаліст — Інформаційні управляючі системи та технології', edu1_date:'2000 — 2006 · Диплом від 30.06.2006',
+    edu2_name:'Бакалавр — Комп\'ютерні науки', edu2_date:'Диплом від 15.08.2005',
+    extras_lang_t:'Мови:', extras_lang:'англійська — Upper-Intermediate · українська — рідна · російська — рідна',
+    extras_hobby_t:'Інтереси:', extras_hobby:'технологічні інновації, науково-популярна література, комп\'ютерні ігри',
+    nav_contact:'Контакти',
     avail_open:'Відкритий до пропозицій', avail_closed: AVAILABLE_DATE ? `Доступний ${AVAILABLE_DATE}` : 'Наразі не в пошуку',
     hero_title:'Senior .NET / SQL Інженер',
     hero_bio:'Backend-розробник з 15+ роками досвіду в побудові enterprise-систем, мікросервісів та додатків з інтенсивною роботою з даними. Глибока експертиза в C#/.NET та MS SQL Server.',
@@ -860,11 +920,17 @@ const i18n = {
     cert2_date:'Верифікований цифровий бейдж', cert2_action:'Переглянути на Credly',
     cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'23 жовтня 2026 · ID: Q95JWBLK',
     cert4_name:'AI-Enablement Training', cert4_date:'20 жовтня 2026 · ID: UQKQ4Z3R',
-    cert_download:'Завантажити PDF', cert_close:'Закрити',
+    cert_download:'Завантажити', cert_close:'Закрити',
     footer_text:'Олександр Луковенко · Senior .NET / SQL Інженер · Дніпро, Україна'
   },
   ru: {
-    nav_exp:'Опыт', nav_skills:'Навыки', nav_certs:'Сертификаты', nav_contact:'Контакты',
+    nav_exp:'Опыт', nav_skills:'Навыки', nav_certs:'Сертификаты', nav_edu:'Образование', section_edu_eyebrow:'академическое образование', section_edu_title:'Образование',
+    edu_school:'Донецкий национальный технический университет', edu_action:'Смотреть диплом',
+    edu1_name:'Специалист — Информационные управляющие системы и технологии', edu1_date:'2000 — 2006 · Диплом от 30.06.2006',
+    edu2_name:'Бакалавр — Компьютерные науки', edu2_date:'Диплом от 15.08.2005',
+    extras_lang_t:'Языки:', extras_lang:'английский — Upper-Intermediate · украинский — родной · русский — родной',
+    extras_hobby_t:'Интересы:', extras_hobby:'технологические инновации, научно-популярная литература, компьютерные игры',
+    nav_contact:'Контакты',
     avail_open:'Открыт к предложениям', avail_closed: AVAILABLE_DATE ? `Доступен ${AVAILABLE_DATE}` : 'Сейчас не в поиске',
     hero_title:'Senior .NET / SQL Инженер',
     hero_bio:'Backend-разработчик с 15+ летним опытом создания enterprise-систем, микросервисов и приложений с интенсивной работой с данными. Глубокая экспертиза в C#/.NET и MS SQL Server.',
@@ -895,7 +961,7 @@ const i18n = {
     cert2_date:'Верифицированный цифровой бейдж', cert2_action:'Смотреть на Credly',
     cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'23 октября 2026 · ID: Q95JWBLK',
     cert4_name:'AI-Enablement Training', cert4_date:'20 октября 2026 · ID: UQKQ4Z3R',
-    cert_download:'Скачать PDF', cert_close:'Закрыть',
+    cert_download:'Скачать', cert_close:'Закрыть',
     footer_text:'Александр Луковенко · Senior .NET / SQL Инженер · Днепр, Украина'
   }
 };
@@ -937,6 +1003,8 @@ function setLang(lang) {
 const CERTS = {
   csharp:  { title: 'Programming C# 4.0 — Retratech, 2016', img: 'cert_csharp_preview.jpg', pdf: 'cert_csharp.pdf' },
   ai_sdlc: { title: 'AI-Assisted SDLC / Enablement Training — Svitla Systems, 2026', img: 'cert_ai_sdlc_preview.jpg', pdf: 'cert_ai_sdlc.pdf' },
+  dip_spec: { title: 'Specialist diploma — Donetsk National Technical University, 2006', img: 'diploma_specialist.webp', pdf: 'diploma_specialist.webp' },
+  dip_bach: { title: 'Bachelor diploma — Donetsk National Technical University, 2005', img: 'diploma_bachelor.webp', pdf: 'diploma_bachelor.webp' },
   ai:      { title: 'AI-Enablement Training — Svitla Systems, 2026', img: 'cert_ai_preview.jpg', pdf: 'cert_ai.pdf' }
 };
 function openCertModal(id) {
