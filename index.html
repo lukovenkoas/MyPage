@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alexander Lukovenko — Senior .NET / SQL Developer</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Lucide Icons -->
@@ -340,6 +341,8 @@
     color: var(--accent);
   }
   .contact-icon-wrap svg { width: 18px; height: 18px; }
+  .ico { display: inline-flex; }
+  .ico svg { width: 100%; height: 100%; }
   .contact-label { font-size: 0.68rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; }
   .contact-value { font-size: 0.84rem; font-weight: 500; margin-top: 1px; }
 
@@ -428,7 +431,7 @@
           <span data-i18n="btn_contact">Contact me</span>
         </a>
         <a href="https://www.linkedin.com/in/lukovenkoas/" target="_blank" class="btn-secondary">
-          <i data-lucide="linkedin" style="width:15px;height:15px"></i>
+          <span class="ico" style="width:15px;height:15px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
           LinkedIn
         </a>
       </div>
@@ -453,7 +456,7 @@
 
       <div class="timeline-item fade-in">
         <div class="timeline-dot current"></div>
-        <div class="timeline-period">02.2026 — present</div>
+        <div class="timeline-period">02.2026 — 12.2026</div>
         <div class="timeline-role" data-i18n="exp1_role">Senior .NET / SQL Engineer</div>
         <div class="timeline-company">Sphera · outstaff · Remote</div>
         <div class="timeline-project" data-i18n="exp1_proj">Web project based on microservices</div>
@@ -637,7 +640,7 @@
       </div>
     </div>
     <div class="certs-grid">
-      <div class="cert-card fade-in" onclick="openCertModal()">
+            <div class="cert-card fade-in" onclick="openCertModal('csharp')">
         <div class="cert-issuer"><i data-lucide="award"></i> RETRATECH</div>
         <div class="cert-name" data-i18n="cert1_name">Programming C# 4.0</div>
         <div class="cert-date" data-i18n="cert1_date">April 27, 2016 · ID: 206469</div>
@@ -654,6 +657,26 @@
         <div class="cert-action">
           <i data-lucide="external-link"></i>
           <span data-i18n="cert2_action">View on Credly</span>
+          <i data-lucide="arrow-right"></i>
+        </div>
+      </div>
+      <div class="cert-card fade-in" onclick="openCertModal('ai_sdlc')">
+        <div class="cert-issuer"><i data-lucide="award"></i> SVITLA SYSTEMS</div>
+        <div class="cert-name" data-i18n="cert3_name">AI-Assisted SDLC / Enablement Training</div>
+        <div class="cert-date" data-i18n="cert3_date">October 23, 2026 · ID: Q95JWBLK</div>
+        <div class="cert-action">
+          <i data-lucide="zoom-in"></i>
+          <span data-i18n="cert1_action">View certificate</span>
+          <i data-lucide="arrow-right"></i>
+        </div>
+      </div>
+      <div class="cert-card fade-in" onclick="openCertModal('ai')">
+        <div class="cert-issuer"><i data-lucide="award"></i> SVITLA SYSTEMS</div>
+        <div class="cert-name" data-i18n="cert4_name">AI-Enablement Training</div>
+        <div class="cert-date" data-i18n="cert4_date">October 20, 2026 · ID: UQKQ4Z3R</div>
+        <div class="cert-action">
+          <i data-lucide="zoom-in"></i>
+          <span data-i18n="cert1_action">View certificate</span>
           <i data-lucide="arrow-right"></i>
         </div>
       </div>
@@ -679,15 +702,15 @@
           <div class="contact-value">lukovenkoas@gmail.com</div>
         </div>
       </a>
-      <a href="tel:+380962567723" class="contact-item">
-        <div class="contact-icon-wrap"><i data-lucide="phone"></i></div>
+      <a href="https://t.me/+380962567723" target="_blank" class="contact-item">
+        <div class="contact-icon-wrap"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.91 3.79 20.3 20.84c-.25 1.21-.98 1.5-2 .94l-5.5-4.07-2.66 2.57c-.3.3-.55.56-1.1.56-.72 0-.6-.27-.84-.95L6.3 13.7.85 12c-1.18-.36-1.19-1.17.26-1.75l21.26-8.2c.97-.43 1.9.24 1.54 1.74z"/></svg></span></div>
         <div>
-          <div class="contact-label">Phone / Viber</div>
+          <div class="contact-label">Telegram / Viber</div>
           <div class="contact-value">+38 (096) 256-77-23</div>
         </div>
       </a>
       <a href="https://www.linkedin.com/in/lukovenkoas/" target="_blank" class="contact-item">
-        <div class="contact-icon-wrap"><i data-lucide="linkedin"></i></div>
+        <div class="contact-icon-wrap"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span></div>
         <div>
           <div class="contact-label">LinkedIn</div>
           <div class="contact-value">lukovenkoas</div>
@@ -705,14 +728,14 @@
 <div class="modal-overlay" id="certModal" onclick="closeCertOnOverlay(event)">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title" data-i18n="cert1_name">Programming C# 4.0 — Retratech, 2016</div>
+      <div class="modal-title" id="certTitle">Programming C# 4.0</div>
       <button class="modal-close" onclick="closeCertModal()"><i data-lucide="x"></i></button>
     </div>
     <div class="modal-body">
-      <img src="cert_csharp_preview.jpg" alt="C# Certificate" id="certImg">
+      <img src="cert_csharp_preview.jpg" alt="Certificate" id="certImg">
     </div>
     <div class="modal-footer">
-      <a href="cert_csharp.pdf" target="_blank" class="btn-secondary" style="font-size:0.82rem">
+      <a href="cert_csharp.pdf" target="_blank" class="btn-secondary" id="certPdf" style="font-size:0.82rem">
         <i data-lucide="download" style="width:14px;height:14px"></i>
         <span data-i18n="cert_download">Download PDF</span>
       </a>
@@ -728,7 +751,7 @@
 /* ============================================================
    SITE CONFIG — change AVAILABLE to false when not job hunting
    ============================================================ */
-const AVAILABLE = false;
+const AVAILABLE = true;
 const AVAILABLE_DATE = '';   // e.g. 'from July 2026' — shown when AVAILABLE=false
 
 /* ============================================================
@@ -764,6 +787,8 @@ const i18n = {
     cert1_name:'Programming C# 4.0', cert1_date:'April 27, 2016 · ID: 206469',
     cert1_action:'View certificate', cert2_name:'Unity Developer Certification',
     cert2_date:'Verified digital badge', cert2_action:'View on Credly',
+    cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'October 23, 2026 · ID: Q95JWBLK',
+    cert4_name:'AI-Enablement Training', cert4_date:'October 20, 2026 · ID: UQKQ4Z3R',
     cert_download:'Download PDF', cert_close:'Close',
     footer_text:'Alexander Lukovenko · Senior .NET / SQL Developer · Dnipro, Ukraine'
   },
@@ -796,6 +821,8 @@ const i18n = {
     cert1_name:'Програмування C# 4.0', cert1_date:'27 квітня 2016 · ID: 206469',
     cert1_action:'Переглянути сертифікат', cert2_name:'Unity Developer Certification',
     cert2_date:'Верифікований цифровий бейдж', cert2_action:'Переглянути на Credly',
+    cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'23 жовтня 2026 · ID: Q95JWBLK',
+    cert4_name:'AI-Enablement Training', cert4_date:'20 жовтня 2026 · ID: UQKQ4Z3R',
     cert_download:'Завантажити PDF', cert_close:'Закрити',
     footer_text:'Олександр Луковенко · Senior .NET / SQL Розробник · Дніпро, Україна'
   },
@@ -828,6 +855,8 @@ const i18n = {
     cert1_name:'Программирование C# 4.0', cert1_date:'27 апреля 2016 · ID: 206469',
     cert1_action:'Смотреть сертификат', cert2_name:'Unity Developer Certification',
     cert2_date:'Верифицированный цифровой бейдж', cert2_action:'Смотреть на Credly',
+    cert3_name:'AI-Assisted SDLC / Enablement Training', cert3_date:'23 октября 2026 · ID: Q95JWBLK',
+    cert4_name:'AI-Enablement Training', cert4_date:'20 октября 2026 · ID: UQKQ4Z3R',
     cert_download:'Скачать PDF', cert_close:'Закрыть',
     footer_text:'Александр Луковенко · Senior .NET / SQL Разработчик · Днепр, Украина'
   }
@@ -864,7 +893,17 @@ function setLang(lang) {
 }
 
 /* ---- MODAL ---- */
-function openCertModal() {
+const CERTS = {
+  csharp:  { title: 'Programming C# 4.0 — Retratech, 2016', img: 'cert_csharp_preview.jpg', pdf: 'cert_csharp.pdf' },
+  ai_sdlc: { title: 'AI-Assisted SDLC / Enablement Training — Svitla Systems, 2026', img: 'cert_ai_sdlc_preview.jpg', pdf: 'cert_ai_sdlc.pdf' },
+  ai:      { title: 'AI-Enablement Training — Svitla Systems, 2026', img: 'cert_ai_preview.jpg', pdf: 'cert_ai.pdf' }
+};
+function openCertModal(id) {
+  const c = CERTS[id];
+  document.getElementById('certTitle').textContent = c.title;
+  document.getElementById('certImg').src = c.img;
+  document.getElementById('certImg').alt = c.title;
+  document.getElementById('certPdf').href = c.pdf;
   document.getElementById('certModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
